@@ -1,0 +1,11 @@
+{
+  "name": "nivaas-library",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./nivaas/static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./nivaas/static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

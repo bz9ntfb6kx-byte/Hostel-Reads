@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Reservations{% endblock %}
+{% block content %}
+{% include "partials/desk_nav.html" %}
+<section class="mx-auto max-w-6xl px-4 pb-16">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="font-serif text-4xl text-forest">Reservations</h1>
+      <p class="mt-2 max-w-xl text-sm text-forest/60">Holds are stored with the books database. Issue the copy from Issued books once the resident arrives at the desk.</p>
+    </div>
+    {% if show_history %}
+      <a class="text-sm text-forest/60 hover:underline" href="{{ url_for('desk.reservations') }}">Hide history</a>
+    {% else %}
+      <a class="text-sm text-forest/60 hover:underline" href="{{ url_for('desk.reservations', history=1) }}">Show history</a>
+    {% endif %}
+  </div>
+
+  <div class="mt-8 overflow-x-auto rounded-3xl border border-forest/10 bg-white">
+    <table class="w-full min-w-[720px] text-left text-sm">
+      <thead class="text-xs uppercase tracking-wider text-forest/40">
+        <tr>
+          <th class="px-6 py-4 font-medium">Resident</th>
+          <th class="px-6 py-4 font-medium">Title</th>
+          <th class="px-6 py-4 font-medium">Author</th>
+          <th class="px-6 py-4 font-medium">Reserved</th>
+          <th class="px-6 py-4 font-medium">Status</th>
+          <th class="px-6 py-4 font-medium"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for hold in holds %}
+          {% set student = students_by_roll.get(hold.roll_number) %}
+          {% set book = books_by_id.get(hold.book_id) %}
+          <tr class="border-t border-forest/10">
+            <td class="px-6 py-4">
+              <p class="font-medium">{{ student.name if student else hold.roll_number }}</p>
+              <p class="text-xs text-forest/45">{{ hold.roll_number }}</p>
+            </td>
+            <td class="px-6 py-4">{{ book.title if book else '—' }}</td>
+            <td class="px-6 py-4">{{ book.author if book else '—' }}</td>
+            <td class="px-6 py-4">{{ hold.reserved_on | pretty_date }}</td>
+            <td class="px-6 py-4">
+              <span class="rounded-full bg-sky-100 px-3 py-1 text-xs text-sky-900">{{ hold.status }}</span>
+            </td>
+            <td class="px-6 py-4">
+              {% if hold.status == 'active' %}
+                <form method="post" action="{{ url_for('desk.cancel_hold', hold_id=hold.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button class="rounded-full border border-forest/20 px-3 py-1 text-xs hover:bg-sage" type="submit">Cancel hold</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td class="px-6 py-10 text-forest/50" colspan="6">No reservations in this view.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Issued books{% endblock %}
+{% block content %}
+{% include "partials/desk_nav.html" %}
+<section class="mx-auto max-w-6xl px-4 pb-16">
+  <h1 class="font-serif text-4xl text-forest">Issued books</h1>
+  <p class="mt-2 max-w-2xl text-sm text-forest/60">Each row is a loan in the students database: who has the copy, when it went out, and when it should come back.</p>
+
+  <form method="post" class="mt-8 rounded-3xl bg-sage/80 p-6">
+    <h2 class="font-serif text-2xl">Issue a copy</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <select class="input-field" name="student_id" required>
+        <option value="">Choose resident</option>
+        {% for student in students %}
+          <option value="{{ student.id }}">{{ student.name }} · {{ student.roll_number }}</option>
+        {% endfor %}
+      </select>
+      <select class="input-field" name="book_id" required>
+        <option value="">Choose title</option>
+        {% for book in issuable %}
+          <option value="{{ book.id }}">{{ book.title }} ({{ book.status }})</option>
+        {% endfor %}
+      </select>
+      <input class="input-field" type="date" name="issued_on" value="{{ today }}" required />
+      <input class="input-field" type="date" name="expected_return" value="{{ due }}" required />
+    </div>
+    <button class="btn-primary mt-5" type="submit">Record loan</button>
+  </form>
+
+  <div class="mt-8 flex flex-wrap gap-2">
+    <a class="{{ 'desk-tab-active' if view == 'open' else 'desk-tab' }}" href="{{ url_for('desk.issued', view='open') }}">Open loans</a>
+    <a class="{{ 'desk-tab-active' if view == 'overdue' else 'desk-tab' }}" href="{{ url_for('desk.issued', view='overdue') }}">Overdue</a>
+    <a class="{{ 'desk-tab-active' if view == 'history' else 'desk-tab' }}" href="{{ url_for('desk.issued', view='history') }}">Full history</a>
+  </div>
+
+  <div class="mt-6 overflow-x-auto rounded-3xl border border-forest/10 bg-white">
+    <table class="w-full min-w-[800px] text-left text-sm">
+      <thead class="text-xs uppercase tracking-wider text-forest/40">
+        <tr>
+          <th class="px-6 py-4 font-medium">Student</th>
+          <th class="px-6 py-4 font-medium">Batch</th>
+          <th class="px-6 py-4 font-medium">Book</th>
+          <th class="px-6 py-4 font-medium">Issued</th>
+          <th class="px-6 py-4 font-medium">Expected return</th>
+          <th class="px-6 py-4 font-medium">Returned</th>
+          <th class="px-6 py-4 font-medium"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for loan in loans %}
+          <tr class="border-t border-forest/10">
+            <td class="px-6 py-4">
+              <p class="font-medium">{{ loan.student.name }}</p>
+              <p class="text-xs text-forest/45">{{ loan.student.roll_number }}</p>
+            </td>
+            <td class="px-6 py-4">{{ loan.student.batch }}</td>
+            <td class="px-6 py-4">{{ loan.book_title }}</td>
+            <td class="px-6 py-4">{{ loan.issued_on | pretty_date }}</td>
+            <td class="px-6 py-4 {% if loan.is_overdue %}font-medium text-red-700{% endif %}">{{ loan.expected_return | pretty_date }}</td>
+            <td class="px-6 py-4">{{ loan.returned_on | pretty_date }}</td>
+            <td class="px-6 py-4">
+              {% if loan.is_open %}
+                <form method="post" action="{{ url_for('desk.mark_returned', loan_id=loan.id, view=view) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button class="rounded-full border border-forest/20 px-3 py-1 text-xs hover:bg-sage" type="submit">Mark returned</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td class="px-6 py-10 text-forest/50" colspan="7">Nothing in this view.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-forest font-sans antialiased;
+  }
+}
+
+@layer components {
+  .nav-pill {
+    @apply rounded-full px-4 py-2 text-sm font-medium text-forest/80 transition hover:bg-forest/10;
+  }
+  .nav-pill-active {
+    @apply rounded-full bg-forest px-4 py-2 text-sm font-medium text-white;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-forest px-6 py-3 text-sm font-medium text-white transition hover:bg-forest-dark;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-forest/20 bg-white px-6 py-3 text-sm font-medium text-forest transition hover:border-forest/40;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] text-tan-label uppercase;
+  }
+  .input-field {
+    @apply w-full rounded-2xl border border-forest/10 bg-white px-4 py-3 text-sm text-forest placeholder:text-forest/40 outline-none ring-forest/20 focus:ring-2;
+  }
+  .desk-tab {
+    @apply rounded-full bg-sage px-4 py-2 text-sm font-medium text-forest/80 transition hover:bg-forest/10;
+  }
+  .desk-tab-active {
+    @apply rounded-full bg-forest px-4 py-2 text-sm font-medium text-white;
+  }
+}

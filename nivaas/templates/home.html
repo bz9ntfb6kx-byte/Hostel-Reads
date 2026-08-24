@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-16">
+  <div>
+    <p class="eyebrow">Block B · Ground floor</p>
+    <h1 class="mt-4 max-w-xl font-serif text-4xl leading-tight text-forest sm:text-5xl">A quiet shelf for a noisy hostel.</h1>
+    <p class="mt-5 max-w-lg text-base leading-relaxed text-forest/70">Nivaas Library is the Block B reading room: a small catalogue of novels, textbooks, and books residents actually finish. Browse what is on the shelf tonight, hold a copy with your roll number, and return it at the desk.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn-primary" href="{{ url_for('public.books') }}">Browse the catalogue →</a>
+      <a class="btn-ghost" href="{{ url_for('public.faqs') }}">Lending rules</a>
+    </div>
+  </div>
+  <aside class="rounded-4xl bg-forest p-8 text-cream shadow-card sm:p-10">
+    <h2 class="font-serif text-3xl">Open this week</h2>
+    <dl class="mt-8 space-y-4 text-sm">
+      <div class="flex justify-between gap-4 border-b border-white/10 pb-3">
+        <dt class="text-cream/70">Monday – Friday</dt>
+        <dd>8:00 am – 10:30 pm</dd>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-white/10 pb-3">
+        <dt class="text-cream/70">Saturday</dt>
+        <dd>9:00 am – 10:30 pm</dd>
+      </div>
+      <div class="flex justify-between gap-4">
+        <dt class="text-cream/70">Sunday</dt>
+        <dd>10:00 am – 8:00 pm</dd>
+      </div>
+    </dl>
+    <p class="mt-8 text-xs leading-relaxed text-cream/60">Returns tray sits to the left of the desk. Overnight loans still count against your fourteen days.</p>
+  </aside>
+</section>
+
+<section class="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 lg:grid-cols-4">
+  {% for value, label, icon in [
+    (stats.titles, 'Titles on the shelves', '📚'),
+    (stats.available, 'Available tonight', '📖'),
+    (stats.issued, 'Currently issued', '⏳'),
+    (stats.residents, 'Residents on file', '👥')
+  ] %}
+    <div class="rounded-4xl bg-sage p-6">
+      <p class="text-xl">{{ icon }}</p>
+      <p class="mt-4 font-serif text-4xl text-forest">{{ value }}</p>
+      <p class="mt-1 text-sm text-forest/60">{{ label }}</p>
+    </div>
+  {% endfor %}
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-16">
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 class="font-serif text-4xl text-forest">Ready to borrow</h2>
+      <p class="mt-2 text-sm text-forest/60">A few titles that are free on the shelf right now.</p>
+    </div>
+    <a class="text-sm font-medium text-forest hover:underline" href="{{ url_for('public.books') }}">All books →</a>
+  </div>
+  {% if books %}
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for book in books %}
+        {% include "partials/book_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="rounded-3xl bg-white p-10 text-center text-forest/60">Nothing is free on the shelf tonight. Check back after returns, or browse issued titles on the catalogue.</p>
+  {% endif %}
+</section>
+{% endblock %}

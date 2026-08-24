@@ -1,0 +1,46 @@
+{% set status = book.status %}
+<article class="overflow-hidden rounded-3xl border border-forest/5 bg-white shadow-card">
+  <div class="relative flex min-h-[220px] flex-col justify-between bg-gradient-to-br {{ book.cover }} p-6 text-white">
+    <h3 class="font-serif text-3xl leading-tight">{{ book.title }}</h3>
+    <p class="text-xs tracking-wide text-white/80">{{ book.initials }} {{ book.author }}</p>
+  </div>
+  <div class="space-y-3 p-5">
+    <div>
+      <p class="font-serif text-lg text-forest">{{ book.title }}</p>
+      <p class="text-sm text-forest/55">{{ book.author }}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {% if status == 'available' %}
+        <span class="rounded-full bg-mint px-3 py-1 text-xs font-medium text-forest">Available</span>
+      {% elif status == 'issued' %}
+        <span class="rounded-full bg-peach px-3 py-1 text-xs font-medium text-forest">Issued</span>
+      {% else %}
+        <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-900">Reserved</span>
+      {% endif %}
+      {% for genre in book.genre_list %}
+        <span class="rounded-full bg-sage px-3 py-1 text-xs text-forest/70">{{ genre }}</span>
+      {% endfor %}
+    </div>
+    {% if status == 'available' %}
+      <button type="button" data-hold-open="hold-{{ book.id }}" class="btn-ghost !px-4 !py-2 text-xs">Hold this copy</button>
+    {% endif %}
+  </div>
+</article>
+
+{% if status == 'available' %}
+  <div id="hold-{{ book.id }}" data-modal class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/40 p-4">
+    <div class="w-full max-w-md rounded-3xl bg-cream p-6 shadow-card">
+      <p class="eyebrow">Place a hold</p>
+      <h4 class="mt-2 font-serif text-2xl">{{ book.title }}</h4>
+      <p class="mt-2 text-sm text-forest/70">Enter your hostel roll number. We check it against the student register before the shelf is marked reserved.</p>
+      <form method="post" action="{{ url_for('public.place_hold', book_id=book.id) }}" class="mt-5 space-y-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <input class="input-field" name="roll_number" required placeholder="24CS018" autocomplete="off" />
+        <div class="flex gap-3">
+          <button class="btn-primary" type="submit">Confirm hold</button>
+          <button class="btn-ghost" type="button" data-hold-close>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endif %}

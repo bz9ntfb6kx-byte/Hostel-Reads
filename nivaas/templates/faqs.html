@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}FAQs{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-3xl px-4 py-16">
+  <p class="eyebrow">Help</p>
+  <h1 class="mt-3 font-serif text-4xl text-forest">Questions residents ask the desk.</h1>
+  <div class="mt-10 space-y-4">
+    {% for question, answer in faqs %}
+      <details class="group rounded-3xl border border-forest/10 bg-white px-6 py-4 shadow-sm">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-forest">
+          <span>{{ question }}</span>
+          <span class="text-xl text-forest/40 group-open:hidden">+</span>
+          <span class="hidden text-xl text-forest/40 group-open:inline">−</span>
+        </summary>
+        <p class="mt-3 pb-2 text-sm leading-6 text-forest/65">{{ answer }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

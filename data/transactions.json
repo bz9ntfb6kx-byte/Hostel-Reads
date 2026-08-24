@@ -1,0 +1,75 @@
+{
+  "loans": [
+    {
+      "roll_number": "24ME012",
+      "book_title": "Train to Pakistan",
+      "issued_on": "2026-08-24",
+      "expected_return": "2026-09-07",
+      "returned_on": null
+    },
+    {
+      "roll_number": "23CS018",
+      "book_title": "Sapiens",
+      "issued_on": "2026-08-10",
+      "expected_return": "2026-08-24",
+      "returned_on": null
+    },
+    {
+      "roll_number": "22PH009",
+      "book_title": "A Brief History of Time",
+      "issued_on": "2026-08-01",
+      "expected_return": "2026-08-15",
+      "returned_on": null
+    },
+    {
+      "roll_number": "24CS003",
+      "book_title": "Clean Code",
+      "issued_on": "2026-08-18",
+      "expected_return": "2026-09-01",
+      "returned_on": null
+    },
+    {
+      "roll_number": "23MA015",
+      "book_title": "Pride and Prejudice",
+      "issued_on": "2026-07-20",
+      "expected_return": "2026-08-03",
+      "returned_on": "2026-08-02"
+    }
+  ],
+  "holds": [
+    {
+      "roll_number": "24EE027",
+      "book_title": "Deep Work",
+      "reserved_on": "2026-08-22",
+      "status": "active"
+    },
+    {
+      "roll_number": "23CS041",
+      "book_title": "The Alchemist",
+      "reserved_on": "2026-08-21",
+      "status": "active"
+    },
+    {
+      "roll_number": "24MA019",
+      "book_title": "Atomic Habits",
+      "reserved_on": "2026-08-23",
+      "status": "active"
+    }
+  ],
+  "messages": [
+    {
+      "name": "Diya Banerjee",
+      "email": "diya@hostel.edu",
+      "roll_number": "23CS041",
+      "message": "Please add more GATE practice books for CS and EE. The current shelf is mostly novels.",
+      "created_at": "2026-08-20T18:12:00"
+    },
+    {
+      "name": "Kabir Singh",
+      "email": "kabir.singh@hostel.edu",
+      "roll_number": "22CS031",
+      "message": "I would like to donate a set of Penguin Classics when I move out next month. Who should I leave them with?",
+      "created_at": "2026-08-18T09:40:00"
+    }
+  ]
+}

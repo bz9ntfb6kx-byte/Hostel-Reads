@@ -1,0 +1,130 @@
+[
+  {
+    "name": "Harsh Malhotra",
+    "roll_number": "24ME012",
+    "batch": "bmath 1",
+    "phone": "9876501123",
+    "room": "B-204",
+    "email": "harsh.malhotra@hostel.edu"
+  },
+  {
+    "name": "Sneha Gupta",
+    "roll_number": "23CS018",
+    "batch": "bsds 2",
+    "phone": "9876502234",
+    "room": "A-118",
+    "email": "sneha.gupta@hostel.edu"
+  },
+  {
+    "name": "Diya Banerjee",
+    "roll_number": "23CS041",
+    "batch": "bsds 2",
+    "phone": "9876503345",
+    "room": "C-012",
+    "email": "diya@hostel.edu"
+  },
+  {
+    "name": "Arjun Nair",
+    "roll_number": "24EE027",
+    "batch": "bmath 1",
+    "phone": "9876504456",
+    "room": "B-311",
+    "email": "arjun.nair@hostel.edu"
+  },
+  {
+    "name": "Meera Iyer",
+    "roll_number": "22PH009",
+    "batch": "bphy 3",
+    "phone": "9876505567",
+    "room": "A-221",
+    "email": "meera.iyer@hostel.edu"
+  },
+  {
+    "name": "Rohit Sharma",
+    "roll_number": "24CS003",
+    "batch": "bsds 1",
+    "phone": "9876506678",
+    "room": "D-108",
+    "email": "rohit.sharma@hostel.edu"
+  },
+  {
+    "name": "Ananya Reddy",
+    "roll_number": "23MA015",
+    "batch": "bmath 2",
+    "phone": "9876507789",
+    "room": "C-205",
+    "email": "ananya.reddy@hostel.edu"
+  },
+  {
+    "name": "Kabir Singh",
+    "roll_number": "22CS031",
+    "batch": "bsds 3",
+    "phone": "9876508890",
+    "room": "B-019",
+    "email": "kabir.singh@hostel.edu"
+  },
+  {
+    "name": "Pooja Menon",
+    "roll_number": "24CH007",
+    "batch": "bchem 1",
+    "phone": "9876509901",
+    "room": "A-307",
+    "email": "pooja.menon@hostel.edu"
+  },
+  {
+    "name": "Vikram Joshi",
+    "roll_number": "23EE022",
+    "batch": "bmath 2",
+    "phone": "9876510012",
+    "room": "D-214",
+    "email": "vikram.joshi@hostel.edu"
+  },
+  {
+    "name": "Ishita Kapoor",
+    "roll_number": "24MA019",
+    "batch": "bmath 1",
+    "phone": "9876511123",
+    "room": "C-116",
+    "email": "ishita.kapoor@hostel.edu"
+  },
+  {
+    "name": "Aditya Rao",
+    "roll_number": "22MA008",
+    "batch": "bmath 3",
+    "phone": "9876512234",
+    "room": "B-402",
+    "email": "aditya.rao@hostel.edu"
+  },
+  {
+    "name": "Naina Verma",
+    "roll_number": "23PH014",
+    "batch": "bphy 2",
+    "phone": "9876513345",
+    "room": "A-014",
+    "email": "naina.verma@hostel.edu"
+  },
+  {
+    "name": "Siddharth Bose",
+    "roll_number": "24CS028",
+    "batch": "bsds 1",
+    "phone": "9876514456",
+    "room": "D-301",
+    "email": "siddharth.bose@hostel.edu"
+  },
+  {
+    "name": "Tara Krishnan",
+    "roll_number": "22EE011",
+    "batch": "bphy 3",
+    "phone": "9876515567",
+    "room": "C-318",
+    "email": "tara.krishnan@hostel.edu"
+  },
+  {
+    "name": "Yash Patel",
+    "roll_number": "23CH006",
+    "batch": "bchem 2",
+    "phone": "9876516678",
+    "room": "B-125",
+    "email": "yash.patel@hostel.edu"
+  }
+]

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Desk login{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-md px-4 py-16">
+  <p class="eyebrow">Librarian</p>
+  <h1 class="mt-3 font-serif text-4xl text-forest">Sign in at the desk</h1>
+  <p class="mt-3 text-sm text-forest/65">The desk console is for hostel librarians only. Residents use Hold on the catalogue.</p>
+  <form method="post" class="mt-8 space-y-4 rounded-4xl border border-forest/10 bg-white p-6 shadow-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label class="block text-xs font-medium text-forest/60">Username
+      <input class="input-field mt-1" name="username" required autocomplete="username" />
+    </label>
+    <label class="block text-xs font-medium text-forest/60">Password
+      <input class="input-field mt-1" type="password" name="password" required autocomplete="current-password" />
+    </label>
+    <button class="btn-primary w-full" type="submit">Enter the desk</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Nivaas Library{% endblock %} · Hostel Reading Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    {% include "partials/header.html" %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mx-auto w-full max-w-6xl px-4 pt-4 space-y-2">
+          {% for category, message in messages %}
+            <p class="rounded-2xl px-4 py-3 text-sm {% if category == 'success' %}bg-mint text-forest{% else %}bg-peach text-forest{% endif %}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <main class="flex-1">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+    <script>
+      const toggle = document.getElementById("nav-toggle");
+      const panel = document.getElementById("mobile-nav");
+      if (toggle && panel) {
+        toggle.addEventListener("click", () => {
+          panel.classList.toggle("hidden");
+        });
+      }
+      document.querySelectorAll("[data-hold-open]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const modal = document.getElementById(btn.getAttribute("data-hold-open"));
+          if (!modal) return;
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        });
+      });
+      document.querySelectorAll("[data-hold-close]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const modal = btn.closest("[data-modal]");
+          modal?.classList.add("hidden");
+          modal?.classList.remove("flex");
+        });
+      });
+      document.querySelectorAll("[data-modal]").forEach((modal) => {
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+[
+  {
+    "title": "1984",
+    "author": "George Orwell",
+    "genres": ["Fiction", "Dystopia", "Classic"],
+    "cover": "from-[#1f3d32] to-[#7a9a6a]"
+  },
+  {
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "genres": ["Fiction", "Fable"],
+    "cover": "from-[#1e3a5f] to-[#c4a35a]"
+  },
+  {
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "genres": ["Self-help", "Productivity"],
+    "cover": "from-[#2D4A3E] to-[#8fbc8f]"
+  },
+  {
+    "title": "Train to Pakistan",
+    "author": "Khushwant Singh",
+    "genres": ["Fiction", "Historical"],
+    "cover": "from-[#3d2b1f] to-[#c4784a]"
+  },
+  {
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "genres": ["Non-fiction", "History"],
+    "cover": "from-[#2c3e50] to-[#95a5a6]"
+  },
+  {
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "genres": ["Self-help", "Psychology"],
+    "cover": "from-[#1a3c34] to-[#d4a574]"
+  },
+  {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "genres": ["Fiction", "Classic", "Romance"],
+    "cover": "from-[#4a3040] to-[#d4b896]"
+  },
+  {
+    "title": "The Midnight Library",
+    "author": "Matt Haig",
+    "genres": ["Fiction", "Fantasy"],
+    "cover": "from-[#1a2744] to-[#6b8cae]"
+  },
+  {
+    "title": "Introduction to Algorithms",
+    "author": "CLRS",
+    "genres": ["Computer Science", "Textbook"],
+    "cover": "from-[#1e293b] to-[#64748b]"
+  },
+  {
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "genres": ["Psychology", "Non-fiction"],
+    "cover": "from-[#3b2f2f] to-[#c4b59a]"
+  },
+  {
+    "title": "The God of Small Things",
+    "author": "Arundhati Roy",
+    "genres": ["Fiction", "Literary"],
+    "cover": "from-[#4a1c1c] to-[#c97b63]"
+  },
+  {
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "genres": ["Science", "Non-fiction"],
+    "cover": "from-[#0f172a] to-[#334155]"
+  },
+  {
+    "title": "Norwegian Wood",
+    "author": "Haruki Murakami",
+    "genres": ["Fiction", "Literary"],
+    "cover": "from-[#2d4a3e] to-[#a3b18a]"
+  },
+  {
+    "title": "The Design of Everyday Things",
+    "author": "Don Norman",
+    "genres": ["Design", "Psychology"],
+    "cover": "from-[#1e3a5f] to-[#7d9bb3]"
+  },
+  {
+    "title": "Ikigai",
+    "author": "Hector Garcia",
+    "genres": ["Self-help", "Philosophy"],
+    "cover": "from-[#5c3d2e] to-[#e8b86d]"
+  },
+  {
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoevsky",
+    "genres": ["Fiction", "Classic"],
+    "cover": "from-[#2b2118] to-[#8b6b4a]"
+  },
+  {
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "genres": ["Non-fiction", "Finance"],
+    "cover": "from-[#1f3d2e] to-[#6b8f71]"
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "genres": ["Fiction", "Classic"],
+    "cover": "from-[#3d4a2e] to-[#c2b280]"
+  },
+  {
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "genres": ["Computer Science", "Software"],
+    "cover": "from-[#1c1917] to-[#78716c]"
+  },
+  {
+    "title": "The White Tiger",
+    "author": "Aravind Adiga",
+    "genres": ["Fiction", "Satire"],
+    "cover": "from-[#3f2e1f] to-[#d4a017]"
+  },
+  {
+    "title": "Man's Search for Meaning",
+    "author": "Viktor E. Frankl",
+    "genres": ["Psychology", "Memoir"],
+    "cover": "from-[#2c2416] to-[#a89060]"
+  },
+  {
+    "title": "Linear Algebra Done Right",
+    "author": "Sheldon Axler",
+    "genres": ["Mathematics", "Textbook"],
+    "cover": "from-[#1e3a5f] to-[#4a7c9b]"
+  },
+  {
+    "title": "The Namesake",
+    "author": "Jhumpa Lahiri",
+    "genres": ["Fiction", "Literary"],
+    "cover": "from-[#4a3728] to-[#c4a484]"
+  },
+  {
+    "title": "Gödel, Escher, Bach",
+    "author": "Douglas Hofstadter",
+    "genres": ["Science", "Philosophy"],
+    "cover": "from-[#2D4A3E] to-[#9aab89]"
+  }
+]

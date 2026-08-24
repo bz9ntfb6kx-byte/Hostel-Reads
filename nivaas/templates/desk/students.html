@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Student register{% endblock %}
+{% block content %}
+{% include "partials/desk_nav.html" %}
+<section class="mx-auto max-w-6xl px-4 pb-16">
+  <h1 class="font-serif text-4xl text-forest">Student register</h1>
+  <p class="mt-2 max-w-2xl text-sm text-forest/60">Names, roll numbers, and batches come from the students database. Open loans are listed beside each resident.</p>
+
+  <div class="mt-8 overflow-x-auto rounded-3xl border border-forest/10 bg-white">
+    <table class="w-full min-w-[720px] text-left text-sm">
+      <thead class="bg-sage/50 text-xs uppercase tracking-wider text-forest/40">
+        <tr>
+          <th class="px-6 py-4 font-medium">Name</th>
+          <th class="px-6 py-4 font-medium">Roll number</th>
+          <th class="px-6 py-4 font-medium">Batch</th>
+          <th class="px-6 py-4 font-medium">Room</th>
+          <th class="px-6 py-4 font-medium">Books currently issued</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in residents %}
+          <tr class="border-t border-forest/10">
+            <td class="px-6 py-4 font-medium">{{ student.name }}</td>
+            <td class="px-6 py-4">{{ student.roll_number }}</td>
+            <td class="px-6 py-4">{{ student.batch }}</td>
+            <td class="px-6 py-4">{{ student.room }}</td>
+            <td class="px-6 py-4">
+              {% set loans = loans_by_student.get(student.id, []) %}
+              {% if loans %}
+                <ul class="space-y-1">
+                  {% for loan in loans %}
+                    <li>
+                      {{ loan.book_title }}
+                      <span class="block text-xs text-forest/45">due {{ loan.expected_return | pretty_date }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <span class="text-forest/40">None</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td class="px-6 py-10 text-forest/50" colspan="5">The student register is empty.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

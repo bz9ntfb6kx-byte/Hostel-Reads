@@ -1,0 +1,42 @@
+{% set active = active | default("") %}
+<header class="sticky top-0 z-40 border-b border-forest/5 bg-cream/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+    <a href="{{ url_for('public.home') }}" class="flex items-center gap-3">
+      <span class="flex h-11 w-11 items-center justify-center rounded-full bg-forest text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-5 w-5">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          <path d="M8 7h8M8 11h5" />
+        </svg>
+      </span>
+      <span>
+        <span class="block font-serif text-lg leading-tight text-forest">Nivaas Library</span>
+        <span class="block text-[10px] font-semibold tracking-[0.18em] text-forest/50">HOSTEL READING ROOM</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex">
+      <a class="{{ 'nav-pill-active' if active == 'home' else 'nav-pill' }}" href="{{ url_for('public.home') }}">Home</a>
+      <a class="{{ 'nav-pill-active' if active == 'books' else 'nav-pill' }}" href="{{ url_for('public.books') }}">Books</a>
+      <a class="{{ 'nav-pill-active' if active == 'about' else 'nav-pill' }}" href="{{ url_for('public.about') }}">About</a>
+      <a class="{{ 'nav-pill-active' if active == 'faqs' else 'nav-pill' }}" href="{{ url_for('public.faqs') }}">FAQs</a>
+      <a class="{{ 'nav-pill-active' if active == 'contact' else 'nav-pill' }}" href="{{ url_for('public.contact') }}">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a class="btn-primary !px-5 !py-2 text-sm" href="{{ url_for('desk.overview') }}">Desk</a>
+      <button id="nav-toggle" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest/15 md:hidden" type="button" aria-label="Open menu">
+        <span class="text-lg">☰</span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-nav" class="hidden border-t border-forest/10 px-4 py-3 md:hidden">
+    <div class="flex flex-col gap-1">
+      <a class="{{ 'nav-pill-active' if active == 'home' else 'nav-pill' }}" href="{{ url_for('public.home') }}">Home</a>
+      <a class="{{ 'nav-pill-active' if active == 'books' else 'nav-pill' }}" href="{{ url_for('public.books') }}">Books</a>
+      <a class="{{ 'nav-pill-active' if active == 'about' else 'nav-pill' }}" href="{{ url_for('public.about') }}">About</a>
+      <a class="{{ 'nav-pill-active' if active == 'faqs' else 'nav-pill' }}" href="{{ url_for('public.faqs') }}">FAQs</a>
+      <a class="{{ 'nav-pill-active' if active == 'contact' else 'nav-pill' }}" href="{{ url_for('public.contact') }}">Contact</a>
+    </div>
+  </div>
+</header>

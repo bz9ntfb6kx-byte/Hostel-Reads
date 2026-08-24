@@ -1,0 +1,10 @@
+{% set desk_active = desk_active | default("") %}
+<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6">
+  <nav class="flex flex-wrap gap-2">
+    <a class="{{ 'desk-tab-active' if desk_active == 'overview' else 'desk-tab' }}" href="{{ url_for('desk.overview') }}">Overview</a>
+    <a class="{{ 'desk-tab-active' if desk_active == 'issued' else 'desk-tab' }}" href="{{ url_for('desk.issued') }}">Issued books</a>
+    <a class="{{ 'desk-tab-active' if desk_active == 'reservations' else 'desk-tab' }}" href="{{ url_for('desk.reservations') }}">Reservations</a>
+    <a class="{{ 'desk-tab-active' if desk_active == 'students' else 'desk-tab' }}" href="{{ url_for('desk.students') }}">Students</a>
+  </nav>
+  <a class="text-sm text-forest/60 hover:text-forest" href="{{ url_for('desk.logout') }}">Sign out</a>
+</div>

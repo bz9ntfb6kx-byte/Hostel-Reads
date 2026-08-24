@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:grid-cols-2">
+  <div>
+    <p class="eyebrow">Contact</p>
+    <h1 class="mt-3 font-serif text-4xl text-forest sm:text-5xl">Write to the library desk</h1>
+    <p class="mt-5 max-w-md text-forest/70">Suggestions, missing titles, and donation offers. We match the name and official email you enter to the hostel register before the note is stored.</p>
+    <ul class="mt-10 space-y-4 text-sm text-forest/80">
+      <li class="flex gap-3"><span>📍</span> Ground floor, Block B common room</li>
+      <li class="flex gap-3"><span>☎️</span> Extension 214</li>
+      <li class="flex gap-3"><span>✉️</span> library@nivaas.hostel</li>
+    </ul>
+  </div>
+  <div class="rounded-4xl border border-forest/10 bg-white p-6 shadow-card sm:p-8">
+    <form method="post" class="space-y-4">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <div class="grid gap-4 sm:grid-cols-2">
+        <input class="input-field" name="name" required placeholder="Your name" />
+        <input class="input-field" type="email" name="email" required placeholder="you@hostel.edu" />
+      </div>
+      <input class="input-field" name="roll_number" placeholder="23CS018" />
+      <textarea class="input-field min-h-[140px]" name="message" required placeholder="Hours, donations, missing titles..."></textarea>
+      <button class="btn-primary" type="submit">Send to the desk</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
